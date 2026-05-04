@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="lglow-prev-logo" id="lglow-prev-logo">
 				<img src="" alt="" id="lglow-prev-logo-img" style="display:none; max-height:48px; max-width:120px; object-fit:contain;">
 				<div id="lglow-prev-logo-placeholder" class="lglow-prev-logo-ph">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.158 2.003C6.537 2.003 2 6.54 2 12.161c0 4.493 2.88 8.319 6.909 9.713l.06-.218c.314-1.154.862-3.163 1.036-3.854.119-.476.417-1.649.417-1.649s-.107-.21-.107-.524c0-.492.285-.86.64-.86.302 0 .447.227.447.499 0 .304-.193.76-.294 1.18-.084.352.176.638.523.638.627 0 1.11-.661 1.11-1.615 0-.845-.608-1.434-1.476-1.434-1.006 0-1.595.754-1.595 1.535 0 .304.116.629.262.807.028.034.032.065.024.1-.028.112-.09.357-.101.407-.016.066-.054.08-.124.048-.468-.218-.761-.904-.761-1.456 0-1.183.86-2.271 2.48-2.271 1.302 0 2.314.927 2.314 2.165 0 1.293-.814 2.33-1.943 2.33-.38 0-.738-.197-.86-.43 0 0-.188.716-.233.892-.085.327-.313.736-.466.985.35.108.722.166 1.106.166 5.621 0 10.158-4.537 10.158-10.158S17.779 2.003 12.158 2.003z"/></svg>
+					<img src="<?php echo esc_url( get_site_icon_url( 84, includes_url( 'images/w-logo-blue.png' ) ) ); ?>" alt="" width="28" height="28" style="object-fit:contain;">
 				</div>
 			</div>
 			<div class="lglow-prev-form" id="lglow-prev-form">

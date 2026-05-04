@@ -4,7 +4,7 @@ Tags:              login, login page, custom login, login customizer, login bran
 Requires at least: 5.8
 Tested up to:      6.9
 Requires PHP:      7.4
-Stable tag:        1.2.0
+Stable tag:        1.2.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,9 @@ Templates now populate starter values into your settings. You can override any f
 
 == Changelog ==
 
+= 1.2.1 =
+* Fixed live preview logo placeholder — now shows the WordPress default "W" icon (or site icon if set) instead of a styled SVG circle
+
 = 1.2.0 =
 * Removed custom CSS textarea — all styling is now handled through structured controls only
 
@@ -143,6 +146,9 @@ Templates now populate starter values into your settings. You can override any f
 * Full sanitization and escaping
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Minor visual fix in the admin live preview — no database changes or settings migration required.
 
 = 1.2.0 =
 Custom CSS textarea removed. No database changes or settings migration required.

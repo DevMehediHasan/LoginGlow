@@ -516,10 +516,7 @@
 			$lph.hide();
 		} else {
 			$li.hide();
-			$lph.show().css({
-				'background': btnBg,
-				'color':      btnText,
-			});
+			$lph.show();
 		}
 
 		// ── Also update the gradient bar inside the settings form ─────────────
