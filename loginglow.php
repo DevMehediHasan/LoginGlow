@@ -3,7 +3,7 @@
  * Plugin Name:       LoginGlow
  * Plugin URI:        https://wordpress.org/plugins/loginglow/
  * Description:       Fully customize your WordPress login page — logos, gradients, backgrounds, colors, pre-built templates, live preview, and more. No coding required.
- * Version:           1.2.1
+ * Version:           1.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Mehedi Hasan
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'LGLOW_VERSION',    '1.2.1' );
+define( 'LGLOW_VERSION',    '1.3.0' );
 define( 'LGLOW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LGLOW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'LGLOW_OPTION_KEY', 'lglow_settings' );
@@ -61,6 +61,7 @@ final class LGLOW_Plugin {
 	private function load_includes(): void {
 		require_once LGLOW_PLUGIN_DIR . 'admin/settings.php';
 		require_once LGLOW_PLUGIN_DIR . 'frontend/enqueue.php';
+		require_once LGLOW_PLUGIN_DIR . 'frontend/class-lglow-login-url.php';
 	}
 
 	/**
@@ -72,6 +73,7 @@ final class LGLOW_Plugin {
 		// Boot admin and frontend modules.
 		LGLOW_Admin_Settings::get_instance();
 		LGLOW_Frontend_Enqueue::get_instance();
+		LGLOW_Login_URL::get_instance();
 	}
 
 	/**

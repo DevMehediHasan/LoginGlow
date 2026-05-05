@@ -1344,6 +1344,61 @@
 /* Save bar bottom padding so footer is visible */
 .lglow-save-bar { padding-bottom: env(safe-area-inset-bottom, 0); }
 
+/* ── Security card ───────────────────────────────────────────────────────────── */
+
+.lglow-slug-wrap {
+	display: flex;
+	align-items: stretch;
+	border: 1px solid var(--lglow-border);
+	border-radius: 4px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.lglow-slug-wrap:focus-within {
+	border-color: var(--lglow-accent);
+	box-shadow: 0 0 0 1px var(--lglow-accent);
+}
+
+.lglow-slug-prefix {
+	padding: 0 10px;
+	background: var(--lglow-surface-2);
+	border-right: 1px solid var(--lglow-border);
+	color: var(--lglow-text-4);
+	font-size: 12px;
+	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	user-select: none;
+}
+
+.lglow-slug-input {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	flex: 1;
+	min-width: 0;
+}
+
+.lglow-slug-input:focus {
+	outline: none;
+	box-shadow: none !important;
+}
+
+.lglow-warning-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	background: #fff8e5;
+	border-left: 3px solid #f0b849;
+	padding: 10px 14px;
+	border-radius: 0 4px 4px 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #5c4000;
+	margin-top: 16px;
+}
+
 /* ── Modal ───────────────────────────────────────────────────────────────────── */
 
 .lglow-modal-overlay {

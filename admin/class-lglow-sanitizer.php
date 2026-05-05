@@ -46,6 +46,8 @@ class LGLOW_Settings_Sanitizer {
 		'link_color'            => '#2271b1',
 		// Template.
 		'template'              => 'none',
+		// Security.
+		'login_slug'            => '',
 	);
 
 	public function get_defaults(): array {
@@ -104,6 +106,9 @@ class LGLOW_Settings_Sanitizer {
 		$clean['bg_size']   = in_array( $raw['bg_size']   ?? '', $allowed_bg_size, true )   ? $raw['bg_size']   : 'cover';
 		$clean['bg_repeat'] = in_array( $raw['bg_repeat'] ?? '', $allowed_bg_repeat, true ) ? $raw['bg_repeat'] : 'no-repeat';
 		$clean['template']  = in_array( $raw['template']  ?? '', $allowed_templates, true ) ? $raw['template']  : 'none';
+
+		// Login slug — URL-safe, no slashes.
+		$clean['login_slug'] = sanitize_title( $raw['login_slug'] ?? '' );
 
 		return $clean;
 	}

@@ -52,6 +52,7 @@ class LGLOW_Admin_Assets {
 				'gradient_color_1'   => lglow_get_option( 'gradient_color_1', '#7c3aed' ),
 				'gradient_color_2'   => lglow_get_option( 'gradient_color_2', '#db2777' ),
 				'gradient_direction' => lglow_get_option( 'gradient_direction', '135deg' ),
+				'home_url'           => trailingslashit( home_url() ),
 			)
 		);
 	}

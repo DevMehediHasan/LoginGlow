@@ -45,6 +45,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 20c-4.4 0-8-3.6-8-8 0-.7.1-1.4.2-2"/></svg>
 			<?php esc_html_e( 'Design', 'loginglow' ); ?>
 		</button>
+		<button type="button" class="lglow-tab-btn" data-tab="security" role="tab" aria-selected="false">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+			<?php esc_html_e( 'Security', 'loginglow' ); ?>
+		</button>
 
 	</div>
 
@@ -109,6 +113,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 					?>
 				</div>
 
+				<!-- ════════════════════════════════════════ TAB: SECURITY ════ -->
+				<div class="lglow-tab-panel" id="lglow-tab-security" role="tabpanel">
+					<?php
+					$settings->render_card(
+						'login-url',
+						__( 'Login URL', 'loginglow' ),
+						__( 'Change the default WordPress login page URL to a custom slug.', 'loginglow' ),
+						'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+						array( $settings, 'render_security_fields' )
+					);
+					?>
+				</div>
 
 			</div><!-- .lglow-content-col -->
 

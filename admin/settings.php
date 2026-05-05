@@ -175,4 +175,8 @@ final class LGLOW_Admin_Settings {
 		include LGLOW_PLUGIN_DIR . 'admin/views/cards/button.php';
 	}
 
+	public function render_security_fields(): void {
+		include LGLOW_PLUGIN_DIR . 'admin/views/cards/security.php';
+	}
+
 }
