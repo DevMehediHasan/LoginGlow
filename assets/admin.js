@@ -213,6 +213,7 @@
 
 	wireToggle($('#lglow_overlay_enabled'));
 	wireToggle($('#lglow_gradient_enabled'));
+	wireToggle($('#lglow_login_limit_enabled'));
 
 	// =========================================================================
 	// 6. Template card selection
@@ -660,7 +661,146 @@
 	});
 
 	// =========================================================================
-	// 13. Security: login slug prefix display
+	// 13. Security: lockout list — unlock + clear all
+	// =========================================================================
+
+	// ── Lockout confirmation modal ────────────────────────────────────────────
+	var $lockoutModal   = $( '#lglow-lockout-modal' );
+	var _lockoutAction  = null; // pending callback
+
+	function showLockoutModal( title, message, onConfirm ) {
+		$( '#lglow-lockout-modal-title' ).text( title );
+		$( '#lglow-lockout-modal-message' ).text( message );
+		_lockoutAction = onConfirm;
+		$lockoutModal.prop( 'hidden', false );
+		window.requestAnimationFrame( function () {
+			$lockoutModal.addClass( 'is-open' );
+			$( '#lglow-lockout-modal-confirm' ).trigger( 'focus' );
+		} );
+	}
+
+	function closeLockoutModal() {
+		$lockoutModal.removeClass( 'is-open' );
+		window.setTimeout( function () {
+			$lockoutModal.prop( 'hidden', true );
+			_lockoutAction = null;
+		}, 200 );
+	}
+
+	$( '#lglow-lockout-modal-cancel' ).on( 'click', closeLockoutModal );
+	$( '#lglow-lockout-modal-confirm' ).on( 'click', function () {
+		closeLockoutModal();
+		if ( typeof _lockoutAction === 'function' ) { _lockoutAction(); }
+	} );
+	$lockoutModal.on( 'click', function ( e ) {
+		if ( $( e.target ).is( $lockoutModal ) ) { closeLockoutModal(); }
+	} );
+
+	// Unlock single IP
+	$( document ).on( 'click', '.lglow-unlock-btn', function () {
+		var $btn  = $( this );
+		var $row  = $btn.closest( '.lglow-lockout-row' );
+		var ipKey = $btn.data( 'key' );
+		var ip    = $row.find( '.lglow-lockout-ip' ).text();
+
+		showLockoutModal(
+			lglowAdmin.unlock_title   || 'Unlock IP',
+			( lglowAdmin.unlock_confirm || 'Unlock this IP address?' ) + '\n' + ip,
+			function () {
+				$btn.prop( 'disabled', true );
+				$.post( lglowAdmin.ajax_url, {
+					action: 'lglow_unlock_ip',
+					nonce:  lglowAdmin.unlock_nonce,
+					ip_key: ipKey,
+				} )
+				.done( function ( res ) {
+					if ( res.success ) {
+						$row.fadeOut( 200, function () {
+							$( this ).remove();
+							lglow_update_lockout_count();
+						} );
+					} else {
+						$btn.prop( 'disabled', false );
+						alert( lglowAdmin.unlock_error );
+					}
+				} )
+				.fail( function () {
+					$btn.prop( 'disabled', false );
+					alert( lglowAdmin.unlock_error );
+				} );
+			}
+		);
+	} );
+
+	// Clear all lockouts
+	$( document ).on( 'click', '#lglow-clear-lockouts', function () {
+		var $btn = $( this );
+
+		showLockoutModal(
+			lglowAdmin.clear_title   || 'Clear All Lockouts',
+			lglowAdmin.clear_confirm || 'Remove all active lockouts? Blocked IPs will regain access immediately.',
+			function () {
+				$btn.prop( 'disabled', true );
+				$.post( lglowAdmin.ajax_url, {
+					action: 'lglow_clear_lockouts',
+					nonce:  lglowAdmin.unlock_nonce,
+				} )
+				.done( function ( res ) {
+					if ( res.success ) {
+						$( '.lglow-lockout-table' ).fadeOut( 200, function () { $( this ).remove(); } );
+						$( '.lglow-lockout-header' ).fadeOut( 200, function () { $( this ).remove(); } );
+						$( '.lglow-lockout-limit-note' ).remove();
+						$( '#lglow-card-lockouts .lglow-card-body' ).append(
+							'<div class="lglow-lockout-empty">' +
+							'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' +
+							( lglowAdmin.no_lockouts || 'No active lockouts' ) +
+							'</div>'
+						);
+					} else {
+						$btn.prop( 'disabled', false );
+						alert( lglowAdmin.clear_error );
+					}
+				} )
+				.fail( function () {
+					$btn.prop( 'disabled', false );
+					alert( lglowAdmin.clear_error );
+				} );
+			}
+		);
+	} );
+
+	function lglow_update_lockout_count() {
+		var remaining = $( '.lglow-lockout-row:not(.lglow-lockout-head)' ).length;
+		if ( remaining === 0 ) {
+			$( '.lglow-lockout-table' ).remove();
+			$( '.lglow-lockout-header' ).remove();
+			$( '.lglow-lockout-limit-note' ).remove();
+			$( '#lglow-card-lockouts .lglow-card-body' ).append(
+				'<div class="lglow-lockout-empty">' +
+				'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' +
+				( lglowAdmin.no_lockouts || 'No active lockouts' ) +
+				'</div>'
+			);
+		} else {
+			$( '.lglow-lockout-count' ).text( remaining + ( remaining === 1 ? ' active lockout' : ' active lockouts' ) );
+		}
+	}
+
+	// =========================================================================
+	// 14. Security: limit summary text live update
+	// =========================================================================
+
+	function updateLimitSummary() {
+		var attempts = $( '#lglow_login_max_attempts' ).val() || '5';
+		var duration = $( '#lglow_login_lockout_duration' ).val() || '30';
+		$( '#lglow-summary-attempts' ).text( attempts );
+		$( '#lglow-summary-duration' ).text( duration );
+	}
+
+	$( '#lglow_login_max_attempts, #lglow_login_lockout_duration' ).on( 'input change', updateLimitSummary );
+
+	// =========================================================================
+	// 15. Security: login slug prefix display
 	// =========================================================================
 
 	var $slugInput  = $( '#lglow_login_slug' );

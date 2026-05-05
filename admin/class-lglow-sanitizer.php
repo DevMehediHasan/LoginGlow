@@ -47,7 +47,10 @@ class LGLOW_Settings_Sanitizer {
 		// Template.
 		'template'              => 'none',
 		// Security.
-		'login_slug'            => '',
+		'login_slug'             => '',
+		'login_limit_enabled'    => '0',
+		'login_max_attempts'     => '5',
+		'login_lockout_duration' => '30',
 	);
 
 	public function get_defaults(): array {
@@ -109,6 +112,11 @@ class LGLOW_Settings_Sanitizer {
 
 		// Login slug — URL-safe, no slashes.
 		$clean['login_slug'] = sanitize_title( $raw['login_slug'] ?? '' );
+
+		// Login limiting.
+		$clean['login_limit_enabled']    = ! empty( $raw['login_limit_enabled'] ) ? '1' : '0';
+		$clean['login_max_attempts']     = min( 100, max( 1, absint( $raw['login_max_attempts'] ?? 5 ) ) );
+		$clean['login_lockout_duration'] = min( 1440, max( 1, absint( $raw['login_lockout_duration'] ?? 30 ) ) );
 
 		return $clean;
 	}

@@ -62,6 +62,7 @@ final class LGLOW_Plugin {
 		require_once LGLOW_PLUGIN_DIR . 'admin/settings.php';
 		require_once LGLOW_PLUGIN_DIR . 'frontend/enqueue.php';
 		require_once LGLOW_PLUGIN_DIR . 'frontend/class-lglow-login-url.php';
+		require_once LGLOW_PLUGIN_DIR . 'frontend/class-lglow-login-limiter.php';
 	}
 
 	/**
@@ -74,6 +75,7 @@ final class LGLOW_Plugin {
 		LGLOW_Admin_Settings::get_instance();
 		LGLOW_Frontend_Enqueue::get_instance();
 		LGLOW_Login_URL::get_instance();
+		LGLOW_Login_Limiter::get_instance();
 	}
 
 	/**

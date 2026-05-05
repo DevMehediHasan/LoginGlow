@@ -1344,6 +1344,107 @@
 /* Save bar bottom padding so footer is visible */
 .lglow-save-bar { padding-bottom: env(safe-area-inset-bottom, 0); }
 
+/* ── Login limit summary text ────────────────────────────────────────────────── */
+
+.lglow-limit-summary {
+	margin: 12px 0 0;
+	padding: 8px 12px;
+	background: #f0f6fc;
+	border-left: 3px solid var(--lglow-accent);
+	border-radius: 0 4px 4px 0;
+	font-size: 12.5px;
+	color: var(--lglow-text-2);
+	line-height: 1.5;
+}
+
+/* ── Lockout list card ───────────────────────────────────────────────────────── */
+
+.lglow-lockout-empty {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--lglow-text-4);
+	font-size: 13px;
+	padding: 6px 0;
+}
+
+.lglow-lockout-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.lglow-lockout-count {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--lglow-text-2);
+}
+
+.lglow-lockout-table {
+	border: 1px solid var(--lglow-border);
+	border-radius: 6px;
+	overflow: hidden;
+	font-size: 12.5px;
+}
+
+.lglow-lockout-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto auto auto;
+	align-items: center;
+	gap: 12px;
+	padding: 9px 14px;
+	border-bottom: 1px solid var(--lglow-border);
+}
+
+.lglow-lockout-row:last-child { border-bottom: none; }
+
+.lglow-lockout-head {
+	background: var(--lglow-surface-2);
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--lglow-text-3);
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+
+.lglow-lockout-ip {
+	font-family: monospace;
+	font-size: 12.5px;
+	color: var(--lglow-text-1);
+}
+
+.lglow-lockout-username {
+	color: var(--lglow-text-2);
+	font-size: 12.5px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 120px;
+}
+
+.lglow-lockout-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 20px;
+	background: #fde8e8;
+	color: #c0392b;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.lglow-lockout-time {
+	color: var(--lglow-text-4);
+	white-space: nowrap;
+}
+
+.lglow-lockout-limit-note {
+	margin: 10px 0 0;
+	font-size: 11.5px;
+	color: var(--lglow-text-4);
+}
+
 /* ── Security card ───────────────────────────────────────────────────────────── */
 
 .lglow-slug-wrap {

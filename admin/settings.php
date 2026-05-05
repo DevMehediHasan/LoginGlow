@@ -179,4 +179,8 @@ final class LGLOW_Admin_Settings {
 		include LGLOW_PLUGIN_DIR . 'admin/views/cards/security.php';
 	}
 
+	public function render_lockout_fields(): void {
+		include LGLOW_PLUGIN_DIR . 'admin/views/cards/lockouts.php';
+	}
+
 }

@@ -53,6 +53,14 @@ class LGLOW_Admin_Assets {
 				'gradient_color_2'   => lglow_get_option( 'gradient_color_2', '#db2777' ),
 				'gradient_direction' => lglow_get_option( 'gradient_direction', '135deg' ),
 				'home_url'           => trailingslashit( home_url() ),
+				'unlock_nonce'       => wp_create_nonce( 'lglow_unlock_nonce' ),
+				'unlock_title'       => esc_html__( 'Unlock IP', 'loginglow' ),
+				'unlock_confirm'     => esc_html__( 'Unlock this IP address?', 'loginglow' ),
+				'unlock_error'       => esc_html__( 'Failed to unlock. Please try again.', 'loginglow' ),
+				'clear_title'        => esc_html__( 'Clear All Lockouts', 'loginglow' ),
+				'clear_confirm'      => esc_html__( 'Remove all active lockouts? Blocked IPs will regain access immediately.', 'loginglow' ),
+				'clear_error'        => esc_html__( 'Failed to clear lockouts. Please try again.', 'loginglow' ),
+				'no_lockouts'        => esc_html__( 'No active lockouts', 'loginglow' ),
 			)
 		);
 	}
