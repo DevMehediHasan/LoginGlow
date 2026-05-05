@@ -118,7 +118,11 @@ Templates now populate starter values into your settings. You can override any f
 == Changelog ==
 
 = 1.3.0 =
-* Added Security tab with custom login URL changer — set a custom slug to replace the default wp-login.php URL
+* Added new Security tab with two protection features
+* Custom Login URL — replace the default `wp-login.php` with a custom slug; direct access to the old URL is blocked automatically
+* Login Attempt Limiting — block an IP address after a configurable number of failed login attempts for a configurable duration
+* Active Lockouts panel — view blocked IPs with username, attempt count, and lock time; unlock individual IPs or clear all lockouts at once
+* Lockouts are stored persistently and auto-expire when the lockout duration ends
 
 = 1.2.1 =
 * Fixed live preview logo placeholder — now shows the WordPress default "W" icon (or site icon if set) instead of a styled SVG circle
@@ -151,7 +155,7 @@ Templates now populate starter values into your settings. You can override any f
 == Upgrade Notice ==
 
 = 1.3.0 =
-New Security tab added. No database changes or settings migration required.
+New Security tab with custom login URL and login attempt limiting. No database migration required. Lockout data is stored as a WordPress option and auto-expires via transients.
 
 = 1.2.1 =
 Minor visual fix in the admin live preview — no database changes or settings migration required.
