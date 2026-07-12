@@ -9,13 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$all_lockouts     = LGLOW_Login_Limiter::get_active_lockouts();
-$total            = count( $all_lockouts );
-$display_lockouts = array_slice( $all_lockouts, 0, LGLOW_Login_Limiter::MAX_DISPLAY, true );
-$max_attempts     = (int) lglow_get_option( 'login_max_attempts', 5 );
+$lglow_all_lockouts     = LGLOW_Login_Limiter::get_active_lockouts();
+$lglow_total            = count( $lglow_all_lockouts );
+$lglow_display_lockouts = array_slice( $lglow_all_lockouts, 0, LGLOW_Login_Limiter::MAX_DISPLAY, true );
+$lglow_max_attempts     = (int) lglow_get_option( 'login_max_attempts', 5 );
 ?>
 
-<?php if ( empty( $all_lockouts ) ) : ?>
+<?php if ( empty( $lglow_all_lockouts ) ) : ?>
 
 	<div class="lglow-lockout-empty">
 		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -30,8 +30,8 @@ $max_attempts     = (int) lglow_get_option( 'login_max_attempts', 5 );
 			echo esc_html(
 				sprintf(
 					/* translators: %d: number of lockouts */
-					_n( '%d active lockout', '%d active lockouts', $total, 'loginglow' ),
-					$total
+					_n( '%d active lockout', '%d active lockouts', $lglow_total, 'loginglow' ),
+					$lglow_total
 				)
 			);
 			?>
@@ -51,20 +51,20 @@ $max_attempts     = (int) lglow_get_option( 'login_max_attempts', 5 );
 			<span></span>
 		</div>
 
-		<?php foreach ( $display_lockouts as $key => $data ) : ?>
-			<div class="lglow-lockout-row" data-key="<?php echo esc_attr( $key ); ?>">
-				<span class="lglow-lockout-ip"><?php echo esc_html( $data['ip'] ); ?></span>
+		<?php foreach ( $lglow_display_lockouts as $lglow_key => $lglow_data ) : ?>
+			<div class="lglow-lockout-row" data-key="<?php echo esc_attr( $lglow_key ); ?>">
+				<span class="lglow-lockout-ip"><?php echo esc_html( $lglow_data['ip'] ); ?></span>
 				<span class="lglow-lockout-username">
-					<?php echo esc_html( ! empty( $data['username'] ) ? $data['username'] : '—' ); ?>
+					<?php echo esc_html( ! empty( $lglow_data['username'] ) ? $lglow_data['username'] : '—' ); ?>
 				</span>
 				<span>
-					<span class="lglow-lockout-badge"><?php echo esc_html( $data['attempts'] . '/' . $max_attempts ); ?></span>
+					<span class="lglow-lockout-badge"><?php echo esc_html( $lglow_data['attempts'] . '/' . $lglow_max_attempts ); ?></span>
 				</span>
 				<span class="lglow-lockout-time">
-					<?php echo esc_html( human_time_diff( $data['locked_at'], time() ) . ' ' . __( 'ago', 'loginglow' ) ); ?>
+					<?php echo esc_html( human_time_diff( $lglow_data['locked_at'], time() ) . ' ' . __( 'ago', 'loginglow' ) ); ?>
 				</span>
 				<span>
-					<button type="button" class="lglow-btn lglow-btn-ghost-sm lglow-unlock-btn" data-key="<?php echo esc_attr( $key ); ?>">
+					<button type="button" class="lglow-btn lglow-btn-ghost-sm lglow-unlock-btn" data-key="<?php echo esc_attr( $lglow_key ); ?>">
 						<?php esc_html_e( 'Unlock', 'loginglow' ); ?>
 					</button>
 				</span>
@@ -72,7 +72,7 @@ $max_attempts     = (int) lglow_get_option( 'login_max_attempts', 5 );
 		<?php endforeach; ?>
 	</div>
 
-	<?php if ( $total > LGLOW_Login_Limiter::MAX_DISPLAY ) : ?>
+	<?php if ( $lglow_total > LGLOW_Login_Limiter::MAX_DISPLAY ) : ?>
 		<p class="lglow-lockout-limit-note">
 			<?php
 			echo esc_html(
@@ -80,7 +80,7 @@ $max_attempts     = (int) lglow_get_option( 'login_max_attempts', 5 );
 					/* translators: 1: displayed count, 2: total count */
 					__( 'Showing %1$d of %2$d active lockouts.', 'loginglow' ),
 					LGLOW_Login_Limiter::MAX_DISPLAY,
-					$total
+					$lglow_total
 				)
 			);
 			?>

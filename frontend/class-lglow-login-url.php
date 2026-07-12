@@ -47,10 +47,10 @@ final class LGLOW_Login_URL {
 
 		// Normalize request path relative to site home.
 		$request = isset( $_SERVER['REQUEST_URI'] )
-			? trim( (string) parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' )
+			? trim( (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ), '/' )
 			: '';
 
-		$home_path = trim( (string) parse_url( home_url(), PHP_URL_PATH ), '/' );
+		$home_path = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
 		if ( $home_path && 0 === strpos( $request, $home_path ) ) {
 			$request = trim( substr( $request, strlen( $home_path ) ), '/' );
 		}
@@ -80,7 +80,7 @@ final class LGLOW_Login_URL {
 	 */
 	public function rewrite_login_url( string $url, string $path = '' ): string {
 		if ( false !== strpos( $url, 'wp-login.php' ) ) {
-			$query = (string) parse_url( $url, PHP_URL_QUERY );
+			$query = (string) wp_parse_url( $url, PHP_URL_QUERY );
 			$base  = trailingslashit( home_url() ) . $this->slug;
 			return $query ? $base . '?' . $query : $base;
 		}

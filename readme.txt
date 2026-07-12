@@ -1,14 +1,14 @@
 === LoginGlow ===
 Contributors:      mehed
-Tags:              login, login page, custom login, login customizer, login branding
+Tags:              login, custom login, login customizer, limit login attempts, login security
 Requires at least: 5.8
-Tested up to:      6.9
+Tested up to:      7.0
 Requires PHP:      7.4
 Stable tag:        1.3.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Customize your WordPress login page with custom logos, backgrounds, colors, pre-built templates, and more — no coding required.
+Customize and secure your WordPress login page — custom logos, backgrounds, colors, pre-built templates, a custom login URL, and login attempt limiting. No coding required.
 
 == Description ==
 
@@ -32,6 +32,13 @@ Whether you're building for a client, running a membership site, or just want yo
 * **Redirect System** — Custom redirects after login and after logout
 * **Reset to Defaults** — One-click button to restore all original settings
 
+### 🛡️ Security & Login Protection
+
+* **Custom Login URL** — Replace the default `wp-login.php` with your own secret slug; direct access to the old URL is blocked automatically to hide your login from bots
+* **Login Attempt Limiting** — Automatically lock out an IP address after a configurable number of failed login attempts, for a configurable duration
+* **Active Lockouts Panel** — View currently blocked IPs with the attempted username, failed-attempt count, and lock time; unlock any IP individually or clear all lockouts at once
+* **Auto-Expiring Lockouts** — Blocks are stored persistently and release themselves automatically when the lockout period ends
+
 ### ⚙️ How It Works
 
 1. Go to **Settings → LoginGlow**
@@ -39,7 +46,7 @@ Whether you're building for a client, running a membership site, or just want yo
 3. Watch the live preview update as you make changes
 4. Click **Save Settings** — and you're done!
 
-### 🔒 Built with Security in Mind
+### ✅ Built to WordPress Standards
 
 * All inputs are sanitized on save
 * All outputs are properly escaped
@@ -93,6 +100,14 @@ Yes. You'll need to network-activate or activate the plugin per-site. Settings a
 
 The live preview is a simplified representation to give you a real-time approximation of your changes. The actual `wp-login.php` page may have slight differences due to browser rendering and WordPress default styles.
 
+= How does the Custom Login URL work? =
+
+Set a custom slug (for example, `my-secret-login`) in the **Security** tab. Your login page will then be served at `yoursite.com/my-secret-login`, and any direct request to the default `wp-login.php` is redirected to your home page. This helps hide your login screen from automated bots. Be sure to bookmark your new URL — if you forget it, you can still recover access by deactivating the plugin (e.g. via FTP or your host's file manager).
+
+= What happens when an IP gets locked out? =
+
+After the configured number of failed login attempts, that IP address is blocked from logging in for the duration you set. Lockouts appear in the **Active Lockouts** panel with the attempted username and time, and they expire automatically. You can also unlock any IP manually or clear all lockouts at once.
+
 = How do I reset everything back to default? =
 
 Click the **Reset to Defaults** button at the bottom of the settings page and confirm. All settings will be restored to their original values.
@@ -112,8 +127,9 @@ Templates now populate starter values into your settings. You can override any f
 2. Settings page — Design section (colors, background, form)
 3. Settings page — Live Preview panel showing real-time updates
 4. Settings page — Template selector (Minimal, Dark, Gradient)
-5. Frontend — Dark template applied to the login page
-6. Frontend — Gradient template applied to the login page
+5. Settings page — Security tab (custom login URL, login attempt limiting, active lockouts)
+6. Frontend — Dark template applied to the login page
+7. Frontend — Gradient template applied to the login page
 
 == Changelog ==
 

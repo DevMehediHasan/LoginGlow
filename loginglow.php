@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       LoginGlow
  * Plugin URI:        https://wordpress.org/plugins/loginglow/
- * Description:       Fully customize your WordPress login page — logos, gradients, backgrounds, colors, pre-built templates, live preview, and more. No coding required.
+ * Description:       Customize and secure your WordPress login page — logos, gradients, backgrounds, colors, pre-built templates, live preview, a custom login URL, and login attempt limiting. No coding required.
  * Version:           1.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4

@@ -194,7 +194,7 @@ final class LGLOW_Login_Limiter {
 	// =========================================================================
 
 	private function get_ip(): string {
-		return isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+		return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	}
 
 	private function ip_key( string $ip ): string {
